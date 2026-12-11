@@ -1,0 +1,287 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    --bg: #e8b7a1;
+    --ink: #281b24;
+    --accent: #e26b48;
+    --speed: 12s;
+
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    padding: 30px 5vw;
+    transition: background 0.7s, color 0.7s;
+}
+
+/* Afternoon colors */
+
+body[data-mood="afternoon"] {
+    --bg: #d9f344;
+    --ink: #202413;
+    --accent: #f35b35;
+    --speed: 4s;
+}
+
+/* Evening colors */
+
+body[data-mood="evening"] {
+    --bg: #a53c43;
+    --ink: #fff0d7;
+    --accent: #f2a65a;
+    --speed: 9s;
+}
+
+/* Night colors */
+
+body[data-mood="night"] {
+    --bg: #171b36;
+    --ink: #d5d8ff;
+    --accent: #7779c9;
+    --speed: 18s;
+}
+
+/* Header and footer */
+
+header, footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    border-bottom: 1px solid;
+    padding: 15px 0;
+}
+
+/* Main layout */
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 5vw;
+    min-height: 70vh;
+}
+
+h1 {
+    font-size: clamp(64px, 10vw, 155px);
+    line-height: 0.76;
+    letter-spacing: -0.09em;
+    margin: 28px 0;
+}
+
+h1 span {
+    color: var(--accent);
+}
+
+p {
+    margin: 10px 0;
+}
+
+#mood, small {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Song information */
+
+.track {
+    border-top: 1px solid;
+    margin-top: 36px;
+    padding-top: 20px;
+}
+
+h2 {
+    font-size: clamp(24px, 3vw, 44px);
+    margin: 10px 0;
+    letter-spacing: -0.04em;
+}
+
+a {
+    color: inherit;
+    text-underline-offset: 4px;
+}
+
+/* Album artwork */
+
+.art {
+    position: relative;
+    aspect-ratio: 1.25;
+    display: flex;
+    align-items: center;
+}
+
+.sleeve {
+    position: relative;
+    width: 65%;
+    aspect-ratio: 1;
+    background: var(--accent);
+    color: #171717;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 6%;
+    box-shadow: 5px 10px 30px #0003;
+    overflow: hidden;
+}
+
+.sleeve strong {
+    font-size: clamp(18px, 3vw, 45px);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+}
+
+.sleeve span {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.sleeve small {
+    font-size: 8px;
+}
+
+/* Vinyl record */
+
+.record {
+    position: absolute;
+    right: 0;
+    width: 72%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+
+    background: repeating-radial-gradient(
+        circle,
+        #171717 0px,
+        #242424 2px,
+        #111111 4px,
+        #191919 6px
+    );
+
+    box-shadow: 4px 8px 20px #0005;
+    display: grid;
+    place-items: center;
+
+    animation: spin var(--speed) linear infinite;
+}
+
+.label {
+    width: 34%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #111;
+    display: grid;
+    place-items: center;
+    position: relative;
+    font-weight: bold;
+    font-size: clamp(10px, 2vw, 24px);
+}
+
+.label i {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #111;
+    border-radius: 50%;
+}
+
+.label span {
+    transform: translateY(-25px);
+}
+
+/* Vinyl animation */
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 24-hour timeline */
+
+.timeline {
+    display: grid;
+    grid-template-columns: repeat(24, 1fr);
+    gap: 3px;
+    margin: 20px 0;
+}
+
+.timeline a {
+    border-top: 5px solid currentColor;
+    opacity: 0.35;
+    text-decoration: none;
+    font-size: 10px;
+    padding-top: 6px;
+    text-align: center;
+}
+
+.timeline a.active {
+    opacity: 1;
+    border-color: var(--accent);
+    font-weight: bold;
+}
+
+footer {
+    border-top: 1px solid;
+    border-bottom: 0;
+    flex-wrap: wrap;
+}
+
+nav {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Mobile version */
+
+@media (max-width: 700px) {
+    main {
+        grid-template-columns: 1fr;
+        padding: 35px 0;
+        gap: 30px;
+    }
+
+    .art {
+        max-width: 450px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .timeline a {
+        font-size: 8px;
+    }
+
+    .label span {
+        transform: translateY(-15px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .record {
+        animation: none;
+    }
+
+    body {
+        transition: none;
+    }
+}
+
+.sleeve {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.sleeve.has-cover > * {
+    display: none;
+}

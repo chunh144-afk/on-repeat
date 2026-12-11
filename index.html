@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ON REPEAT</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <span>ON REPEAT® / 001</span>
+        <span id="clock">00:00:00</span>
+    </header>
+
+    <main>
+        <section class="copy">
+            <p id="mood"></p>
+
+            <h1>ON<br>REPEAT<span>.</span></h1>
+
+            <p>A soundtrack for every hour.</p>
+
+            <div class="track">
+                <small id="number"></small>
+                <h2 id="song"></h2>
+                <p id="artist"></p>
+
+                <a id="listen" target="_blank" rel="noopener">
+  Find this song ↗
+</a>
+
+        </div>
+        </section>
+
+        <section class="art">
+            <div class="sleeve">
+                <span>24 HOURS<br>24 TRACKS</span>
+                <strong id="cover"></strong>
+                <small>THE DAILY SOUNDTRACK / VOL. 01</small>
+            </div>
+
+            <div class="record">
+                <div class="label">
+                    <span id="label"></span>
+                    <i></i>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="timeline" id="timeline"></div>
+
+    <footer>
+        <span id="mode"></span>
+
+        <nav>
+            <a href="?time=08:00">08 AM</a>
+            <a href="?time=14:00">02 PM</a>
+            <a href="?time=20:00">08 PM</a>
+            <a href="?time=03:00">03 AM</a>
+            <a href="?">LIVE</a>
+        </nav>
+    </footer>
+
+</body>
+</html>
